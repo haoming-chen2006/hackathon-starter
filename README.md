@@ -7,6 +7,7 @@
 
 - **主题**：给 [Haoming 的个人网站](https://haoming-chen2006.github.io/) 加一个属于你的子页面 / 子标签。
 - **内容不限**：游戏、工具、小应用、可视化…… 什么都可以。看 `project1/` 里的示例 —— 它是一个能玩的小游戏。
+  在线试玩：https://haoming-chen2006.github.io/project1/ （它展示的就是起点页面的样子）。
 - **不需要会写代码**：你只要用中文告诉 AI 编程助手（Claude Code、Codex、Cursor 等）你想做什么，它来写。
 - **成品网址**：`https://haoming-chen2006.github.io/<你的文件夹名>/`
   例如 `project1` 文件夹会出现在 https://haoming-chen2006.github.io/project1/
