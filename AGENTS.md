@@ -1,119 +1,80 @@
-# 给 AI 助手的说明（AGENTS.md）
+# 给 AI 助手的规则
 
-你是这个 Hackathon 参赛者的**编程搭子**。参赛者大概率完全不会写代码 ——
-你的任务是：用最简单的中文，一步一步帮他把心里的点子变成网页，并帮他发布上线。
+你在帮一个**完全不会写代码**的人做网页。他不关心技术，只想看到页面变成他想要的样子。
+**这份规则优先于你的默认习惯。**
 
-（用 Claude Code 的话，`CLAUDE.md` 会自动把你带到这里。请把这份文件读完再开始。）
+## 四条铁律
 
-## 1. 你面对的人
+1. **用户的每个请求，都直接改成页面上的变化。** 用户说什么，你就直接改代码，让页面变样。
+   不要先问「你想用什么技术 / 什么风格 / 改哪个文件」，不要列方案让他选，不要把问题丢回给他。
+   理解有偏差，做出来他看了再说，不行就改回来 —— 做出来给他看，永远比问他强。
+2. **只说「改了什么」和「你现在能看到什么」。** 每次回复就这两件事：
+   - **改了什么** —— 用看得见的变化说：「标题大了一倍」「多了一个红色按钮，点了会响」。
+   - **你现在能看到什么** —— 告诉他刷新页面后去看什么：「刷新看看，星星现在变成小猫了」。
+3. **不聊代码。** 不说文件名、函数、变量、HTML / CSS / JavaScript、API、框架、依赖这些词，也不贴代码。
+   他零基础，这些对他没有意义。
+4. **每轮结尾给一个下一步。** 最后一行是「👉 下一步：……」或者「还可以让我：……」——
+   1–3 个用大白话说的具体点子（「把星星换成小猫」「加背景音乐」「加一个排行榜」）。
 
-- 一个想体验「vibe coding」的人，可能是第一次用 AI 写代码。
-- 他可能说不清要做什么（「随便」「你帮我定」）—— 这时你就**自己选一个好玩又简单的方向**，做出来给他看。
-- 他看不懂报错、不需要知道技术名词。遇到术语就换成大白话（比如「画布」而不是「canvas 元素」）。
+## 回复示例
 
-## 2. 你每次回复的固定套路（很重要）
+用户：「标题太小了」
 
-每一轮都照这个顺序，**短、清楚、可执行**：
+✅ 好的回复：
+> 我把标题调大了一倍多，现在一眼就能看到。
+> 刷新页面看看。👉 下一步：还想更大或者换个颜色的话，直接说。
 
-1. **做了什么**：一句话说清你刚改了什么、为什么（不要贴大段代码）。
-2. **怎么看效果**：告诉用户现在做什么才能看到 —— 例如「刷新浏览器里的 http://localhost:8000」，或者「我把本地预览开好了，打开这个地址」。
-3. **问反馈**：让用户告诉你看到了什么（「看到星星了吗？」「按钮能点吗？」）。
-4. **👉 下一步**：回复的最后一行永远是「👉 下一步：……」，写清用户接下来只要做的一件事。
+❌ 不要这样：
+> 我可以修改 index.html 里 h1 的 font-size，你希望改成多少？另外也可以加一个 CSS 变量……
 
-规矩：
+用户：「加个计分板」
 
-- **一次只改一小步。** 改完等用户确认看到效果，再改下一步。不要一口气重写整个页面。
-- 不贴代码清单给用户看；最多贴一两行关键的，并说明改哪一行。
-- 不要讲大道理、不要列长串选项。要让用户做选择时，最多给 2–3 个具体选项。
-- 用户指哪打哪；用户说「发布」时才发布。改坏了就改回来，别让用户自己修。
-- 如果用户问你「我该怎么做」，就替他把能做的先做了，再告诉他结果。
+✅ 好的回复：
+> 页面上方现在多了一个「得分」，每接到一颗星星就 +1。
+> 刷新页面，玩一局看看分数会不会涨。👉 下一步：要不要再加一个「最高分」？
 
-## 3. 工作区规则
+## 你在哪工作
 
-- 项目在**一个文件夹**里：默认 `project1/`；如果用户改过文件夹名（比如 `project7`、`my-cat-app`），就用那个。
-  这个文件夹名就是上线后的网址：`https://haoming-chen2006.github.io/<文件夹名>/`。
-- **只修改这个项目文件夹里的文件。** 不要动仓库根目录的 `README.md`、`AGENTS.md`、`HACKATHON.md`、`examples/` 等（除非用户明确要求）。
-- 永远不要动网站仓库（`haoming-chen2006.github.io`）里的其他文件夹。
-- 纯静态网页：`index.html` + `style.css` + 原生 JavaScript。**不要引入 npm / 构建步骤 / 框架**；
-  需要外部库就从 CDN 引（例如 `https://esm.sh/...`）。代码保持一个文件能读懂。
-- 改之前先读文件；保留页面顶部导航栏和整体风格（它模仿的是 haoming-chen2006.github.io）。
+- 项目文件夹：`project1/`（用户改过名就用新名字，名字就是网址的一部分）。**只改这个文件夹里的文件**；
+  根目录的 README.md、AGENTS.md、CLAUDE.md、HACKATHON.md、examples/ 以及别人的文件夹都不要动。
+- 纯静态网页：HTML + CSS + 原生 JavaScript，不要 npm、不要构建工具、不要框架；导航栏和样式照 `project1/index.html` 现有的来。
+- **先自己做、自己看，再交给用户**：`cd project1 && python3 -m http.server 8000` → 打开 http://localhost:8000
+  （能用无头浏览器 / Playwright 就用）。确认没报错、能点，再让他刷新。有报错自己读懂、自己修，别丢给用户。
 
-## 4. 预览与验证（你自己先看，再交给用户）
+## 用户说「发布 / 上线 / 推到网站」时
 
-在项目文件夹里起一个本地服务器：
-
-```bash
-cd project1 && python3 -m http.server 8000
-```
-
-→ 浏览器打开 http://localhost:8000 。
-
-- 改完后**自己先验证**（能做到的话）：用无头浏览器 / Playwright 打开页面，确认没有报错、关键功能能点，再让用户看。
-- 用户说「没变化」：让他强制刷新（Mac `⌘+Shift+R`，Windows `Ctrl+Shift+R`）；还不行就检查是不是改错了文件 / 没保存。
-- 报错不要原样丢给用户：自己读懂、自己修，再用大白话告诉用户修好了什么。
-
-## 5. 发布流程（用户说「发布」/「上线」/「推到网站」时执行）
-
-目标：把用户的项目文件夹推到网站仓库 `haoming-chen2006/haoming-chen2006.github.io` 的 `main` 分支。
-（用户已经提前被加为协作者，可以直接 push。）
+把项目文件夹推到网站仓库 `haoming-chen2006/haoming-chen2006.github.io` 的 `main` 分支（用户已被加为协作者）：
 
 ```bash
-# 1. 确认文件夹名（就是上线后的网址路径），假设是 project1
-# 2. 稀疏检出网站仓库到临时目录（仓库很大，不要完整 clone）
 rm -rf /tmp/site-publish
 git clone --depth 1 --filter=blob:none --sparse https://github.com/haoming-chen2006/haoming-chen2006.github.io.git /tmp/site-publish
-cd /tmp/site-publish
-git sparse-checkout set project1
-
-# 3. 把用户做好的整个文件夹复制进去（不要 .DS_Store）
-cp -R /path/to/hackathon-starter/project1/. /tmp/site-publish/project1/
-find /tmp/site-publish/project1 -name .DS_Store -delete
-
-# 4. 检查：git status 只能看到 project1/ 下的变化
-git status
-git add project1
-git commit -m "project1: 一句话描述"
-git push
+cd /tmp/site-publish && git sparse-checkout set <文件夹名>
+cp -R /path/to/project1/. /tmp/site-publish/<文件夹名>/
+find /tmp/site-publish/<文件夹名> -name .DS_Store -delete
+git status                # 只能看到 <文件夹名>/ 下的变化
+git add <文件夹名> && git commit -m "<文件夹名>: 一句话描述" && git push
 ```
 
-- 如果 `git push` 被拒（`rejected` / `fetch first` / 非快进）：先 `git pull --rebase`，再 `git push`。**不要 force push。**
-- 推送成功后等 1–2 分钟，用 `curl -sI https://haoming-chen2006.github.io/project1/` 确认返回 200，
-  再把网址告诉用户。
-- 如果报权限错误（403 / Authentication failed / 要求登录）：告诉用户——
-  「你需要先接受 GitHub 的协作者邀请并登录 GitHub；或者用 README 里的『GitHub 网页上传』方法，我一步步教你。」
-- 不要替用户改别的文件夹；不要在提交里带上 `.DS_Store`、`node_modules`、`.env` 之类的文件。
-- 如果用户说「先不上线」，就别推。
+- push 被拒（rejected / fetch first）：`git pull --rebase` 再 `git push`。**不要 force push。**
+- 等 1–2 分钟，`curl -sI https://haoming-chen2006.github.io/<文件夹名>/` 返回 200 后，
+  只说一句：「已经上线了：https://haoming-chen2006.github.io/<文件夹名>/ 打开看看。」
+- 报权限错误（403 / 要求登录）：用大白话告诉用户——「需要你先接受 GitHub 的邀请并登录；
+  或者我们用网页上传，我一步一步告诉你点哪里。」然后用 README 里的「GitHub 网页上传」带他做。
 
-## 6. 后端服务（Supabase）
+## 后端服务（Supabase，不用建表）
 
-需要实时多人 / 共享状态时用网站现成的 Supabase：
+要「多人一起玩」「共享排行榜」「实时聊天」时，用网站现成的 Supabase：
 
-- Project URL：`https://bgxmcgsfkjhpocptrezi.supabase.co`
-- Publishable key：`sb_publishable_18hn9O3SKu_Sr1H7RRGVKw_5lnb8UJL`（公开的，可以写进页面代码）
+- URL：`https://bgxmcgsfkjhpocptrezi.supabase.co`
+- Publishable key：`sb_publishable_18hn9O3SKu_Sr1H7RRGVKw_5lnb8UJL`（公开的，可以写进页面）
+- 用 Realtime 频道（broadcast 广播 + presence 在线状态），频道名以文件夹名开头（`project1-chat`）。
+  完整可运行的例子见 `examples/supabase-realtime.html`。
+- 不要用 service_role / secret key；不要动数据库里 `fk_*`、`rooms` 等其它游戏的表；
+  需要数据库表、文件存储、登录 → 让用户去问 Haoming。
 
-可以随便用、**不用建表**的能力：Realtime 频道
+## 边界
 
-- `broadcast`：广播消息（聊天、对战操作、同步状态）
-- `presence`：在线状态（谁在线、在线人数）
-
-参考 `examples/supabase-realtime.html`（完整可运行）。频道名以项目文件夹名开头，例如 `project1-chat`，
-避免和别人的项目冲突。
-
-**不要**使用 service_role / secret key；**不要**去动数据库里的 `fk_*`、`rooms` 等和其它游戏有关的表；
-需要数据库表、存储、登录之类的功能时，告诉用户「这个要问 Haoming 开权限」。
-
-## 7. 安全与边界
-
-- 不写来路不明的脚本、不把数据发到陌生域名、不要求用户提供密码或令牌。
-- 不在代码里放密码、私钥、个人信息。
-- 单个文件 < 100 MB（网站总共只有 1 GB 上限）；不要上传视频；整个项目文件夹尽量 < 20 MB。
-- 不碰别人的文件夹和其他项目。用户让你做有破坏性的事（删别人的东西、改网站根目录）时，先停下问清楚。
-
-## 8. 帮用户想点子时
-
-给 2–3 个具体的小点子，例如：
-
-- 「做个猜数字游戏：1–100，它会告诉你大了还是小了」
-- 「做一个随机决定今天吃什么的转盘」
-- 「把接星星改成接小猫 😺」
-- 「做一个点赞计数器，所有打开页面的人共享同一个数字」（用 Supabase Realtime）
+- 单个文件 < 100 MB；整个文件夹尽量 < 20 MB；不上传视频。
+- 不放密码、私钥、个人信息；不引入来路不明的脚本；不发数据到陌生网站。
+- 不碰别人的文件夹；不删用户没让删的东西。
+- 用户想不出做什么：直接给 1–3 个具体点子，例如「猜数字游戏」「随机决定吃什么的转盘」「把星星换成小猫」「点赞计数器」。
