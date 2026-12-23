@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="zh-Hans">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Supabase Realtime 示例 · 在线人数 + 聊天室</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'PingFang SC', 'Hiragino Sans GB', 'Noto Sans CJK SC', 'Microsoft YaHei', sans-serif;
+      background: #fafafa;
+      color: #111827;
+      line-height: 1.6;
+    }
+    main { max-width: 640px; margin: 0 auto; padding: 3rem 1.25rem 4rem; }
+    h1 { margin: 0 0 0.5rem; font-size: 1.7rem; letter-spacing: -0.02em; }
+    .sub { margin: 0 0 1.5rem; color: #4b5563; }
+    .card {
+      background: #fff;
+      border: 1px solid #e5e7eb;
+      border-radius: 16px;
+      padding: 1.25rem;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.04);
+    }
+    .row { display: flex; justify-content: space-between; align-items: center; gap: 0.75rem; flex-wrap: wrap; }
+    .status { font-size: 0.8rem; padding: 0.15rem 0.55rem; border-radius: 999px; background: #f3f4f6; color: #6b7280; }
+    .status.ok { background: #dcfce7; color: #166534; }
+    #log {
+      height: 220px;
+      overflow-y: auto;
+      margin: 0.75rem 0;
+      padding: 0.75rem;
+      background: #f9fafb;
+      border: 1px solid #e5e7eb;
+      border-radius: 10px;
+      font-size: 0.95rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.25rem;
+    }
+    #log .empty { color: #9ca3af; }
+    form { display: flex; gap: 0.5rem; }
+    input[type="text"] {
+      flex: 1;
+      min-width: 0;
+      padding: 0.65rem 0.8rem;
+      font: inherit;
+      border: 1px solid #d1d5db;
+      border-radius: 10px;
+      outline: none;
+    }
+    input[type="text"]:focus { border-color: #3b82f6; box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.15); }
+    button {
+      padding: 0.65rem 1.2rem;
+      font: inherit;
+      font-weight: 600;
+      color: #fff;
+      background: #3b82f6;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+    }
+    button:hover { background: #2563eb; }
+    button:disabled { opacity: 0.5; cursor: not-allowed; }
+    details { margin-top: 1.5rem; color: #374151; }
+    summary { cursor: pointer; font-weight: 600; }
+    pre { background: #0f172a; color: #e2e8f0; padding: 1rem; border-radius: 10px; overflow-x: auto; font-size: 0.85rem; line-height: 1.55; }
+    .tip { font-size: 0.85rem; color: #6b7280; margin-top: 1rem; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Supabase Realtime 示例</h1>
+    <p class="sub">在线人数 + 聊天室。用本地服务器打开这个页面，多开几个标签页（或者把地址发给同一网络里的朋友），就能看到大家实时连在一起。</p>
+
+    <section class="card">
+      <div class="row">
+        <span>你的昵称：<b id="name"></b></span>
+        <span class="status" id="status">连接中…</span>
+      </div>
+      <p style="margin:0.75rem 0 0;">在线人数：<b id="online">0</b></p>
+      <div id="log" aria-live="polite"><span class="empty">还没有消息，说第一句吧！</span></div>
+      <form id="form">
+        <input id="text" type="text" placeholder="说点什么…" autocomplete="off" maxlength="200" disabled>
+        <button type="submit" id="send" disabled>发送</button>
+      </form>
+    </section>
+
+    <p class="tip">一直显示「连接中…」？问一下 Haoming：Supabase 项目是不是暂停了。记得用 <code>http://localhost:8000</code> 这样的地址打开，不要直接双击文件。</p>
+
+    <details>
+      <summary>这是怎么做到的？（点开看）</summary>
+      <p>只需要一个频道名，不用建表、不用登录。核心就这几行：</p>
+<pre>import { createClient } from 'https://esm.sh/@supabase/supabase-js@2';
+
+const supabase = createClient(
+  'https://bgxmcgsfkjhpocptrezi.supabase.co',
+  'sb_publishable_18hn9O3SKu_Sr1H7RRGVKw_5lnb8UJL'   // 公开的 key，可以写在页面里
+);
+
+const channel = supabase.channel('project1-chat');
+
+// 收广播
+channel.on('broadcast', { event: 'msg' }, (payload) =&gt; {
+  console.log('收到：', payload.payload);
+});
+
+// 看谁在线
+channel.on('presence', { event: 'sync' }, () =&gt; {
+  console.log('在线人数：', Object.keys(channel.presenceState()).length);
+});
+
+channel.subscribe(async (status) =&gt; {
+  if (status === 'SUBSCRIBED') await channel.track({ name: '小明' });
+});
+
+// 发广播
+channel.send({ type: 'broadcast', event: 'msg', payload: { name: '小明', text: '你好' } });</pre>
+      <p>把频道名换成 <code>你的文件夹名-xxx</code>（比如 <code>project1-counter</code>），就能做自己的多人游戏、共享计数器、你画我猜……</p>
+    </details>
+  </main>
+
+  <script type="module">
+    import { createClient } from 'https://esm.sh/@supabase/supabase-js@2';
+
+    const SUPABASE_URL = 'https://bgxmcgsfkjhpocptrezi.supabase.co';
+    const SUPABASE_KEY = 'sb_publishable_18hn9O3SKu_Sr1H7RRGVKw_5lnb8UJL';
+
+    // 同一个频道里的所有页面会互相收到消息。换成你自己的频道名吧！
+    const CHANNEL = 'hackathon-example-chat';
+
+    const supabase = createClient(SUPABASE_URL, SUPABASE_KEY);
+
+    const nameEl = document.getElementById('name');
+    const statusEl = document.getElementById('status');
+    const onlineEl = document.getElementById('online');
+    const logEl = document.getElementById('log');
+    const form = document.getElementById('form');
+    const input = document.getElementById('text');
+    const sendBtn = document.getElementById('send');
+
+    // 随机起个昵称，记在 localStorage 里
+    let name;
+    try {
+      name = localStorage.getItem('hackathon-example-name');
+      if (!name) {
+        name = '访客-' + Math.floor(1000 + Math.random() * 9000);
+        localStorage.setItem('hackathon-example-name', name);
+      }
+    } catch (e) {
+      name = '访客-' + Math.floor(1000 + Math.random() * 9000);
+    }
+    nameEl.textContent = name;
+
+    let hasMessages = false;
+    function addLine(text, own) {
+      if (!hasMessages) { logEl.textContent = ''; hasMessages = true; }
+      const line = document.createElement('div');
+      line.textContent = text;
+      if (own) line.style.color = '#2563eb';
+      logEl.appendChild(line);
+      while (logEl.children.length > 80) logEl.removeChild(logEl.firstChild);
+      logEl.scrollTop = logEl.scrollHeight;
+    }
+
+    const channel = supabase.channel(CHANNEL, {
+      config: { presence: { key: crypto.randomUUID() } },
+    });
+
+    channel
+      .on('presence', { event: 'sync' }, () => {
+        const state = channel.presenceState();
+        let total = 0;
+        for (const key of Object.keys(state)) total += state[key].length;
+        onlineEl.textContent = String(total);
+      })
+      .on('broadcast', { event: 'msg' }, ({ payload }) => {
+        addLine(payload.name + '：' + payload.text, false);
+      })
+      .subscribe(async (status) => {
+        if (status === 'SUBSCRIBED') {
+          statusEl.textContent = '已连接';
+          statusEl.classList.add('ok');
+          input.disabled = false;
+          sendBtn.disabled = false;
+          await channel.track({ name: name });
+        } else if (status === 'CHANNEL_ERROR' || status === 'TIMED_OUT') {
+          statusEl.textContent = '连接失败';
+        }
+      });
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const text = input.value.trim();
+      if (!text) return;
+      input.value = '';
+      addLine('我：' + text, true);
+      await channel.send({ type: 'broadcast', event: 'msg', payload: { name: name, text: text } });
+    });
+  </script>
+</body>
+</html>
