@@ -35,8 +35,8 @@
 
 ## 你在哪工作
 
-- 项目文件夹：开场提示词里会告诉你是 `project1/` 还是 `project2/`（用户改过名就用新名字，名字就是网址的一部分）。**只改这个文件夹里的文件**；
-  根目录的 README.md、AGENTS.md、CLAUDE.md、HACKATHON.md、examples/ 以及别人的文件夹都不要动。
+- 项目文件夹：开场提示词里会明确告诉你是 **项目 1（`project1/`）** 还是 **项目 2（`project2/`）**。**只改这个文件夹里的文件，提交（commit / push）时也只提交这一个文件夹**；
+  另一个项目的文件夹、根目录的 README.md、AGENTS.md、CLAUDE.md、HACKATHON.md、examples/ 都不要动。
 - 纯静态网页：HTML + CSS + 原生 JavaScript，不要 npm、不要构建工具、不要框架。页面一开始是完全空白的 `index.html`，从零开始搭；如果用户想要和网站其他页面一样的顶部导航栏，可以参考 https://haoming-chen2006.github.io/ 的样式（可选）。
 - **先自己做、自己看，再交给用户**：`cd <你的文件夹> && python3 -m http.server 8000` → 打开 http://localhost:8000
   （能用无头浏览器 / Playwright 就用）。确认没报错、能点，再让他刷新。有报错自己读懂、自己修，别丢给用户。
@@ -54,6 +54,9 @@ find /tmp/site-publish/<文件夹名> -name .DS_Store -delete
 git status                # 只能看到 <文件夹名>/ 下的变化
 git add <文件夹名> && git commit -m "<文件夹名>: 一句话描述" && git push
 ```
+
+- **直接提交，但只提交你自己的文件夹**：`git add` 只加 `project1/`（项目 1）或 `project2/`（项目 2），只 commit、push 这一个文件夹；
+  永远不要 `git add -A`，永远不要提交另一个项目的文件夹或仓库里的其它文件。
 
 - push 被拒（rejected / fetch first）：`git pull --rebase` 再 `git push`。**不要 force push。**
 - 等 1–2 分钟，`curl -sI https://haoming-chen2006.github.io/<文件夹名>/` 返回 200 后，
