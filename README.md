@@ -1,22 +1,21 @@
 # Hackathon Starter · 给你的个人网站加一页
 
-> 这是一个 Hackathon 的起点仓库：把 `project1/` 里的示例页面改成你自己的东西，然后**直接 push 上线**到
+> 这是一个 Hackathon 的起点仓库：在分给你的空白页面里从零做一个属于自己的页面，然后**直接 push 上线**到
 > https://haoming-chen2006.github.io/ 。
 
 ## 这个 Hackathon 是什么
 
 - **主题**：给 [Haoming 的个人网站](https://haoming-chen2006.github.io/) 加一个属于你的子页面 / 子标签。
-- **内容不限**：游戏、工具、小应用、可视化…… 什么都可以。看 `project1/` 里的示例 —— 它是一个能玩的小游戏。
-  在线试玩：https://haoming-chen2006.github.io/project1/ （它展示的就是起点页面的样子）。
+- **内容不限**：游戏、工具、小应用、可视化…… 什么都可以。
+- **起点是空白的**：`project1/` 和 `project2/` 是两个完全一样的空白页，开场时告诉你是哪一个。
 - **不需要会写代码**：你只要用中文告诉 AI 编程助手（Claude Code、Codex、Cursor 等）你想做什么，它来写。
-- **成品网址**：`https://haoming-chen2006.github.io/<你的文件夹名>/`
-  例如 `project1` 文件夹会出现在 https://haoming-chen2006.github.io/project1/
+- **成品网址**：`https://haoming-chen2006.github.io/project1/` 或 https://haoming-chen2006.github.io/project2/ （按你分到的文件夹）
 
 ## 仓库里有什么
 
 | 路径 | 作用 |
 | --- | --- |
-| `project1/` | **你的项目**。这就是以后放到网站上的文件夹，想改的东西都在这里。 |
+| `project1/`、`project2/` | **你的项目**（开场时告诉你用哪个）。两个都是完全一样的空白起点页，以后放到网站上的就是它。 |
 | `KICKOFF.md` | **开场提示词** —— 开场时把这段整个复制给 AI。 |
 | `README.md` | 你正在读的这份指南。 |
 | `HACKATHON.md` | 活动怎么进行：流程、规则、展示。 |
@@ -25,20 +24,20 @@
 
 ## 快速开始（4 步）
 
-1. **启动 AI**：在这个文件夹里打开你的 AI 助手，把 [`KICKOFF.md`](KICKOFF.md) 里的**开场提示词**整段复制进去，回车。
+1. **启动 AI**：在这个文件夹里打开你的 AI 助手（比如在终端运行 `claude`），把 [`KICKOFF.md`](KICKOFF.md) 里的**开场提示词**整段复制进去，回车。
    AI 会回你「好呀，我们开始吧！你想做一个什么样的页面？」，然后你告诉它你想做什么就行。
    之后你说的每一个请求，它都会直接改到页面上，并告诉你刷新后能看到什么 —— 你只要看效果、说要不要。
-2. **改名（可选）**：把 `project1` 文件夹改成你的项目名，比如 `project7` 或 `my-cat-app`。
-   只能用小写英文字母、数字和 `-` —— **这个文件夹名就是你的网址**。先随便玩玩的话，可以不改。
-3. **预览**：在 `project1/` 文件夹里打开终端，运行：
+2. **用哪个文件夹**：看 [`KICKOFF.md`](KICKOFF.md) 里写的是 `project1` 还是 `project2`，你就只改那一个。
+   这个文件夹名就是你的网址（https://haoming-chen2006.github.io/project1/ 或 /project2/），一般不用改。
+3. **预览**：在你的文件夹（`project1/` 或 `project2/`）里打开终端，运行：
 
    ```bash
    python3 -m http.server 8000
    ```
 
-   然后浏览器打开 http://localhost:8000 ，就能看到示例游戏了。
+   然后浏览器打开 http://localhost:8000 ，就能看到这一页了（一开始是空白的）。
    （直接双击 `index.html` 也能看，但用上面的方法效果最完整。不会用命令行？直接对 AI 说「帮我预览这一页」。）
-4. **开改**：直接对 AI 说你想要什么 —— 比如「把标题改成『我的小游戏』」「星星换成小猫」。刷新浏览器就能看到变化。
+4. **开改**：直接对 AI 说你想要什么 —— 比如「做一个能点的小游戏」「把标题改成『我的小游戏』」「加一个能点的按钮」。刷新浏览器就能看到变化。
 
 ## 怎么让它上线（直接 push，不用提 PR）
 
@@ -67,12 +66,12 @@
 ### 方法三：命令行（会一点 git 的话）
 
 ```bash
-# 只拉取你自己的文件夹，几秒钟就好
+# 只拉取你自己的文件夹，几秒钟就好（下面的 project1 换成你的文件夹：project1 或 project2）
 git clone --depth 1 --filter=blob:none --sparse https://github.com/haoming-chen2006/haoming-chen2006.github.io.git site
 cd site
 git sparse-checkout set project1
 
-# 把你在 starter 里做好的文件夹复制进来（假设文件夹也叫 project1）
+# 把你在 starter 里做好的文件夹复制进来
 cp -R /path/to/hackathon-starter/project1/* project1/
 
 # 确认只改了自己的文件夹
@@ -143,5 +142,5 @@ Supabase Realtime 只要一个**频道名**就能用，所有打开你页面的�
 - **改了没反应？** → 保存文件了吗？浏览器按 `Ctrl+Shift+R`（Mac：`⌘+Shift+R`）强制刷新。
 - **推上去了但是 404？** → 等 1–2 分钟；确认文件夹名和网址拼写一致（区分大小写）；确认文件夹里有 `index.html`。
 - **推不上去 / 没权限？** → 你还没接受 GitHub 的协作者邀请，或者还没登录 GitHub。
-- **页面搞坏了？** → 对 AI 说「帮我把页面恢复到能用的状态」，或者从这个 starter 仓库重新复制一份 `project1/`。
+- **页面搞坏了？** → 对 AI 说「帮我把页面恢复到能用的状态」，或者从这个 starter 仓库重新复制一份你的文件夹（`project1/` 或 `project2/`）。
 - **后端连不上？** → 先问 Haoming：Supabase 项目是不是暂停了？
